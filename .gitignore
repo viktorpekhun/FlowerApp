@@ -1,0 +1,28 @@
+# --- Python ---
+__pycache__/
+*.pyc
+venv/
+.env
+.ipynb_checkpoints/
+
+# --- .NET (C#) ---
+bin/
+obj/
+.vs/
+*.user
+*.suo
+appsettings.Development.json
+
+# --- React (Node.js) ---
+node_modules/
+dist/
+build/
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# --- System & IDE ---
+.DS_Store
+.vscode/
+.idea/
