@@ -1,8 +1,6 @@
 import numpy as np
 from fastapi import FastAPI, File, UploadFile, HTTPException
-from tensorflow.keras.models import load_model
-
-from logic import prepare_image, load_labels
+from logic import prepare_image, load_labels, load_flower_model
 
 app = FastAPI()
 
@@ -15,11 +13,11 @@ def startup_event():
     global model, class_names
     print("Starting service...")
     try:
-        model = load_model(MODEL_PATH)
+        model = load_flower_model(MODEL_PATH)
         class_names = load_labels()
-        print(f"Model loaded. Classes: {class_names}")
+        print(f"Model loaded successfully. Classes: {class_names}")
     except Exception as e:
-        print(f"Critical error: {e}")
+        print(f"Critical error loading model: {e}")
 
 
 @app.post("/predict")

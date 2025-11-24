@@ -1,9 +1,21 @@
 import tensorflow as tf
 import os
+from tensorflow.keras.models import load_model
+from tensorflow.keras.layers import DepthwiseConv2D
 
 IMG_SIZE = 224
 LABELS_PATH = 'settings/labels.txt'
 
+class FixedDepthwiseConv2D(DepthwiseConv2D):
+    def __init__(self, **kwargs):
+        kwargs.pop('groups', None)
+        super().__init__(**kwargs)
+
+def load_flower_model(model_path):
+    print(f"Loading model from: {model_path}")
+    if not os.path.exists(model_path):
+        raise FileNotFoundError(f"Model file not found at {model_path}")
+    return load_model(model_path, custom_objects={'DepthwiseConv2D': FixedDepthwiseConv2D})
 
 def load_labels():
     if not os.path.exists(LABELS_PATH):

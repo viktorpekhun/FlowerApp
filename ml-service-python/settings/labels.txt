@@ -1,5 +1,16 @@
+bellflower
+calendula
+carnation
+daffodil
 daisy
 dandelion
+iris
+lavender
+lily
+magnolia
+marigold
 rose
+rudbeckia
 sunflower
 tulip
+water_lily
