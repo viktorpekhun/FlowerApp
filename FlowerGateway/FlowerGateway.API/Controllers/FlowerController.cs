@@ -55,6 +55,15 @@ namespace FlowerGateway.API.Controllers
             if (flower == null) return NotFound();
             return Ok(flower);
         }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            bool success = await _flowerService.DeleteFlowerAsync(id);
+
+            if (!success) return NotFound();
+            return NoContent();
+        }
         
     }
 }
