@@ -1,6 +1,6 @@
 import axios from "./axios";
 
-const FLOWER_PATH = "api/Flower";
+const FLOWER_PATH = "/Flower";
 
 export const identify = (file) => {
     const formData = new FormData();

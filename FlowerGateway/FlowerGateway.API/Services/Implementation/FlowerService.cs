@@ -1,5 +1,9 @@
-﻿using FlowerGateway.API.Dtos;
+﻿using FlowerGateway.API.Data;
+using FlowerGateway.API.Dtos;
+using FlowerGateway.API.Models;
 using FlowerGateway.API.Services.Interface;
+using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 using System.Text.Json;
 
 namespace FlowerGateway.API.Services.Implementation
@@ -8,10 +12,12 @@ namespace FlowerGateway.API.Services.Implementation
     {
         private readonly HttpClient _httpClient;
         private readonly IConfiguration _configuration;
-        public FlowerService(HttpClient httpClient, IConfiguration configuration)
+        private readonly ApplicationDbContext _dbContext;
+        public FlowerService(HttpClient httpClient, IConfiguration configuration, ApplicationDbContext dbContext)
         {
             _httpClient = httpClient;
             _configuration = configuration;
+            _dbContext = dbContext;
         }
         public async Task<FlowerResponse?> IdentifyFlowerAsync(IFormFile file)
         {
@@ -42,6 +48,57 @@ namespace FlowerGateway.API.Services.Implementation
             };
 
             return JsonSerializer.Deserialize<FlowerResponse>(jsonString, options);
+        }
+
+        public async Task<List<FlowerInfoDto>> GetAllFlowersInfoAsync()
+        {
+            var flowers = await _dbContext.FlowerDescriptions
+                .Select(flower => new FlowerInfoDto
+                {
+                    Id = flower.Id,
+                    Name = flower.Name,
+                    Description = flower.Description,
+                    TimesIdentified = flower.TimesIdentified
+                }).ToListAsync();
+            return flowers;
+        }
+
+        public async Task<FlowerInfoDto> CreateFlowerAsync(CreateFlowerDto dto)
+        {
+            var flowerEntity = new FlowerDescription
+            {
+                Name = dto.Name,
+                Description = dto.Description,
+                TimesIdentified = 0
+            };
+
+            _dbContext.Add(flowerEntity);
+            await _dbContext.SaveChangesAsync();
+
+            return new FlowerInfoDto
+            {
+                Id = flowerEntity.Id,
+                Name = flowerEntity.Name,
+                Description = flowerEntity.Description,
+                TimesIdentified = flowerEntity.TimesIdentified
+            };
+        }
+
+        public async Task<FlowerInfoDto?> GetFirstOrDefaultAsync(Expression<Func<FlowerDescription, bool>> filter)
+        {
+            var entity = await _dbContext.FlowerDescriptions
+                .AsNoTracking()
+                .FirstOrDefaultAsync(filter);
+
+            if (entity == null) return null;
+
+            return new FlowerInfoDto
+            {
+                Id = entity.Id,
+                Name = entity.Name,
+                Description = entity.Description,
+                TimesIdentified = entity.TimesIdentified
+            };
         }
     }
 }

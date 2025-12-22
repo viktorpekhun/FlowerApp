@@ -1,4 +1,5 @@
-﻿using FlowerGateway.API.Services.Interface;
+﻿using FlowerGateway.API.Dtos;
+using FlowerGateway.API.Services.Interface;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,7 +17,7 @@ namespace FlowerGateway.API.Controllers
         }
 
         [HttpPost("identify")]
-        public async Task<IActionResult> Identify(IFormFile file)
+        public async Task<ActionResult> Identify(IFormFile file)
         {
             if (file == null || file.Length == 0)
             {
@@ -31,5 +32,29 @@ namespace FlowerGateway.API.Controllers
             }
             return Ok(result);
         }
+
+        [HttpGet]
+        public async Task<ActionResult> GetAll()
+        {
+            var result = await _flowerService.GetAllFlowersInfoAsync();
+            return Ok(result ?? new List<FlowerInfoDto>());
+        }
+
+        [HttpPost]
+        public async Task<ActionResult<FlowerInfoDto>> Create([FromBody]CreateFlowerDto dto)
+        {
+            
+            var flower = await _flowerService.CreateFlowerAsync(dto);
+            return CreatedAtAction(nameof(GetById), new { id = flower.Id }, flower);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<FlowerInfoDto>> GetById(Guid id)
+        {
+            var flower = await _flowerService.GetFirstOrDefaultAsync(e => e.Id == id);
+            if (flower == null) return NotFound();
+            return Ok(flower);
+        }
+        
     }
 }
