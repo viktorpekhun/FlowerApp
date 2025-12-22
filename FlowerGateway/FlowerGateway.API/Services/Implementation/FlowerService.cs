@@ -100,18 +100,5 @@ namespace FlowerGateway.API.Services.Implementation
                 TimesIdentified = entity.TimesIdentified
             };
         }
-
-        public async Task<bool> DeleteFlowerAsync(Guid id)
-        {
-            var entity = await _dbContext.FlowerDescriptions
-                .FirstOrDefaultAsync(e => e.Id == id);
-
-            if (entity == null) return false;
-
-            _dbContext.FlowerDescriptions
-                .Remove(entity);
-            await _dbContext.SaveChangesAsync();
-            return true;
-        }
     }
 }
