@@ -10,5 +10,6 @@ namespace FlowerGateway.API.Services.Interface
         Task<List<FlowerInfoDto>> GetAllFlowersInfoAsync();
         Task<FlowerInfoDto> CreateFlowerAsync(CreateFlowerDto dto);
         Task<FlowerInfoDto?> GetFirstOrDefaultAsync(Expression<Func<FlowerDescription, bool>> filter);
+        Task<bool> DeleteFlowerAsync(Guid id);
     }
 }
