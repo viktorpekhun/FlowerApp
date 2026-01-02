@@ -57,7 +57,7 @@ app.UseCors("AllowReactApp");
 
 app.UseExceptionHandler();
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
