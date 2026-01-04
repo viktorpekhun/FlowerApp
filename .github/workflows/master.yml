@@ -60,3 +60,24 @@ jobs:
           file: ./ml-service-python/Dockerfile
           push: ${{ github.event_name != 'pull_request'}}
           tags: ${{ secrets.DOCKER_HUB_USERNAME }}/flower-ml-image:latest
+      
+      - name: Deploy Gateway to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: 'flower-id-api-prod'
+          publish-profile: ${{ secrets.AZURE_GATEWAY_PUBLISH_PROFILE }}
+          images: '${{ secrets.DOCKER_HUB_USERNAME }}/flower-gateway-image:latest'
+
+      - name: Deploy Flower AI to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: 'flower-id-ai-prod'
+          publish-profile: ${{ secrets.AZURE_AI_PUBLISH_PROFILE }}
+          images: '${{ secrets.DOCKER_HUB_USERNAME }}/flower-ml-image:latest'
+
+      - name: Deploy Frontend to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: 'flower-id-frontend-prod'
+          publish-profile: ${{ secrets.AZURE_FRONTEND_PUBLISH_PROFILE }}
+          images: '${{ secrets.DOCKER_HUB_USERNAME }}/flower-frontend-image:latest'
