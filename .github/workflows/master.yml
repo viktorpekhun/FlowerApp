@@ -51,7 +51,7 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ secrets.DOCKER_HUB_USERNAME }}/flower-frontend-image:latest
           build-args: |
-            REACT_APP_API_URL=${{ secrets.REACT_APP_API_URL }}
+            VITE_API_URL=${{ secrets.VITE_API_URL }}
       
       - name: Build and push Flower AI
         uses: docker/build-push-action@v5
